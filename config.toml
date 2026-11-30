@@ -1,5 +1,0 @@
-[hooks]
-# Commands executed sequentially after a successful full system upgrade
-post_upgrade = [
-    "echo 'Puyo system upgrade completed successfully!'",
-]
