@@ -391,9 +391,13 @@ pub fn execute_pipeline(pipeline: TransactionPipeline) -> Result<()> {
 
     display_preflight_summary(&pipeline);
 
-    if !pipeline.native_reinstall.is_empty() {
+if !pipeline.native_reinstall.is_empty() {
         let pkgs_str = pipeline.native_reinstall.join(", ");
-        print!("{} The following package(s) are already installed: [{}] - Reinstall? [y/N]: ", "Warning:".yellow().bold(), pkgs_str);
+        print!(
+            "{} The following package(s) are already installed: [{}] - Reinstall? [y/N]: ",
+            "Warning:".yellow().bold(),
+            pkgs_str
+        );
         io::stdout().flush()?;
         let mut input = String::new();
         io::stdin().read_line(&mut input)?;
@@ -401,6 +405,12 @@ pub fn execute_pipeline(pipeline: TransactionPipeline) -> Result<()> {
         if trimmed == "y" || trimmed == "yes" {
             pipeline.native_install.extend(pipeline.native_reinstall.clone());
         }
+        pipeline.native_reinstall.clear();
+    }
+
+    if is_pipeline_empty(&pipeline) {
+        println!("{}", "No remaining actions to execute.".yellow());
+        return Ok(());
     }
 
     if !pipeline.not_found.is_empty() {
@@ -488,20 +498,22 @@ pub fn execute_pipeline(pipeline: TransactionPipeline) -> Result<()> {
         }
     }
 
-    if pipeline.update_flatpak && is_command_available("flatpak") {
+if pipeline.update_flatpak && is_command_available("flatpak") {
         let bucket_timer = Instant::now();
         println!("{} Updating Flatpaks...", "==>".magenta().bold());
-        let _ = run_command("flatpak", &["update", "-y"]);
+        if run_command("flatpak", &["update", "-y"]).is_ok() {
+            upgrades_performed = true;
+        }
         println!("  {} Completed in {}", "[Flatpak Update]".yellow(), format_duration(bucket_timer.elapsed()).green());
-        upgrades_performed = true;
     }
 
     if pipeline.update_snap && is_command_available("snap") {
         let bucket_timer = Instant::now();
         println!("{} Updating Snaps...", "==>".magenta().bold());
-        let _ = run_command("sudo", &["snap", "refresh"]);
+        if run_command("sudo", &["snap", "refresh"]).is_ok() {
+            upgrades_performed = true;
+        }
         println!("  {} Completed in {}", "[Snap Update]".yellow(), format_duration(bucket_timer.elapsed()).green());
-        upgrades_performed = true;
     }
 
     if upgrades_performed {

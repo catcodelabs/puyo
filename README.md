@@ -107,8 +107,7 @@ git clone https://aur.archlinux.org/yay.git /tmp/yay
 cd /tmp/yay
 makepkg -si
 ```
-
-`snap` and `flatpak` are technically optional, but highly recommended dependencies. Installation instructions can be found on their respective websites.
+Installation instructions for `snap` and `flatpak` can be found on their respective websites.
 
 ### Quick Install
 
@@ -118,6 +117,11 @@ Clone the repository and install using `makepkg`:
 git clone https://github.com/catcodelabs/puyo
 cd puyo
 makepkg -si
+```
+Alternatively, update via:
+```bash
+puyo catcodelabs/puyo
+puyo -V
 ```
 
 ---
@@ -134,7 +138,7 @@ Standard installation (Official repos & AUR):
 puyo -S package
 # or
 puyo install package
-# or simpy
+# or simply
 puyo package
 ```
 
@@ -164,11 +168,17 @@ puyo -s query
 puyo search query
 ```
 
-Direct passthrough (queries, status checks, local binary files, etc...):
+List an installed package:
 
 ```bash
 puyo -Qs package
-puyo -Si package
+puyo list package
+```
+
+List the owner 
+```bash
+puyo -Q package
+puyo owns package
 ```
 
 ### 2. Multi-Backend Operations (Flatpak & Snap)
@@ -233,7 +243,7 @@ puyo ./package.rpm
 `puyo` can clone, build, and package software directly from a GitHub repository, provided a `.puyo` file sits at the repository's root:
 
 ```bash
-puyo [https://github.com/user/project](https://github.com/user/project)
+puyo https://github.com/user/project
 # or
 puyo user/project
 # or in a local repo/directory
@@ -241,6 +251,18 @@ puyo .
 ```
 
 ---
+
+## Configuration
+
+Upon running `puyo init`, a configuration file is created:
+```toml
+[hooks]
+post_upgrade = [
+    "echo 'Puyo system upgrade completed successfully!'",
+]
+```
+This file is a list of commands run sequentially upon completion of a `puyo` system upgrade (via `puyo`, `puyo -Syu`, or `puyo update`/`puyo upgrade`).
+
 
 ## The `.puyo` Manifest (For Developers)
 

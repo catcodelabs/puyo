@@ -84,7 +84,7 @@ fn main() -> Result<()> {
                     );
                 let splash = splashes[seed % splashes.len()];
 
-                println!("Running puyo v{} - rubellite-magenta-fuchsia", env!("CARGO_PKG_VERSION"));
+                println!("Running puyo v{} - rubellite-magenta-cerise", env!("CARGO_PKG_VERSION"));
                 println!("{}", splash.magenta().bold());
                 return Ok(());
             }
@@ -238,7 +238,7 @@ fn initialize_config() -> Result<()> {
     }
 
     let default_content = r#"[hooks]
-# Commands executed sequentially after a successful full system upgrade (-Syu)
+# Commands executed sequentially after a successful full system upgrade
 post_upgrade = [
     "echo 'Puyo system upgrade completed successfully!'",
 ]
@@ -282,6 +282,6 @@ FLAGS:
 -f, --force             Defer failures and execute isolated retries on broken targets
 --dry-run               Print transaction plan and exit without modifying system
 -h, --help              Print help information"#,
-        version = env!("CARGO_PKG_VERSION"), relID = "rubellite-magenta-fuchsia"
+        version = env!("CARGO_PKG_VERSION"), relID = "rubellite-magenta-cerise"
     );
 }
